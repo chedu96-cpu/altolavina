@@ -172,6 +172,7 @@ nav .links a:hover{opacity:1;text-decoration:underline}
 <form id="fq">
 <p>Contanos qué pasa. Lo recibe la comisión y lo canaliza ante quien corresponda.</p>
 <div><label for="qt">Tema</label><select id="qt"><option>Alumbrado</option><option>Corte de servicio eléctrico y/o agua</option><option>Calles</option><option>Basura y limpieza</option><option>Espacios verdes</option><option>Seguridad</option><option>Centro vecinal</option><option>Otro</option></select></div>
+<p id="qav" role="status" hidden style="margin:0;padding:12px 14px;border-left:4px solid var(--ac);border-radius:8px;background:var(--bg);color:var(--ink);font-size:15px"><strong>Hacé primero el reclamo en la empresa prestadora</strong> y anotá el número. Este mensaje le avisa al centro vecinal, pero no reemplaza ese reclamo.</p>
 <div><label for="qc">Calle o lugar</label><input id="qc" placeholder="Ej.: calle Benavente, frente a la plaza"></div>
 <div><label for="qd">¿Qué pasa?</label><textarea id="qd" required></textarea></div>
 <div><label for="qn">Tu nombre (opcional)</label><input id="qn"></div>
@@ -313,6 +314,7 @@ if(c.instagram)ct.push(`<p>Instagram: ${esc(c.instagram)}</p>`);
 if(c.direccion)ct.push(`<p>Dirección: ${esc(c.direccion)}</p>`);
 document.getElementById("contacto").innerHTML=ct.length?ct.join(""):`<p>También podés acercarle tus datos a cualquier integrante de la comisión.</p>`;
 
+document.getElementById("qt").addEventListener("change",e=>{document.getElementById("qav").hidden=!e.target.value.startsWith("Corte")});
 document.getElementById("fq").addEventListener("submit",ev=>{
  ev.preventDefault();
  const v=id=>document.getElementById(id).value.trim();
