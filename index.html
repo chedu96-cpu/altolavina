@@ -93,7 +93,7 @@ nav .links a:hover{opacity:1;text-decoration:underline}
 <style>
 #emprendedores .tools{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 24px}
 #q{flex:1 1 240px;min-height:46px;font:16px Inter,sans-serif;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
-.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
@@ -252,10 +252,10 @@ const EMP = [
  {nombre:"Coke Cosmética Natural", rubro:"Salud y bienestar", desc:"Cosmética natural: mascarilla nutritiva capilar, agua de rosas, repelente de insectos y jaboneras de madera.", wa:"5493884807123", ig:"https://www.instagram.com/cokecosmeticanatural/"},
  {nombre:"Alejandra Cattaneo · Bustamante Inmobiliaria", rubro:"Servicios", desc:"Asesora inmobiliaria. ¿Querés vender tu propiedad? Tasación profesional, difusión en múltiples canales y acompañamiento personalizado.", wa:"5493704501546", ig:""},
  {nombre:"Elias Arabe · Service de motos", rubro:"Oficios", desc:"Service mecánico de motos a domicilio y en taller: cambio de aceite y filtros, frenos y transmisión, mecánica general. Auxilio y traslado de motos. Consultar zona de cobertura.", wa:"5493885043215", ig:""},
- {nombre:"Jardinero", rubro:"Oficios", desc:"Trabajos de jardinería.", wa:"5493882868901", ig:""}
+ {nombre:"Jardinero", rubro:"Jardinería", desc:"Trabajos de jardinería.", wa:"5493882868901", ig:""}
 ];
 
-const RUBROS = ["Oficios","Comida","Servicios","Comercio","Artesanías","Viajes y turismo","Clases","Salud y bienestar","Otros"];
+const RUBROS = ["Oficios","Jardinería","Comida","Servicios","Comercio","Artesanías","Viajes y turismo","Clases","Salud y bienestar","Otros"];
 
 // Fotos de cambios: subir la imagen a la carpeta fotos/ y agregar un bloque.
 const FOTOS = [
@@ -286,19 +286,20 @@ const TEAM = [
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const wa=n=>"https://wa.me/"+String(n).replace(/\D/g,"");
-let rub="Todos";
+let rub="";
 
 const chips=document.getElementById("chips");
 const drawChips=()=>{chips.innerHTML=["Todos",...RUBROS].map(r=>`<button class="chip" aria-pressed="${r===rub}" data-r="${esc(r)}">${esc(r)}</button>`).join("")};
 const list=document.getElementById("list"),q=document.getElementById("q");
 const draw=()=>{
  const t=q.value.trim().toLowerCase();
- const xs=EMP.filter(e=>(rub==="Todos"||e.rubro===rub)&&(!t||(e.nombre+" "+e.desc+" "+e.rubro).toLowerCase().includes(t)));
+ const xs=EMP.filter(e=>(!rub||rub==="Todos"||e.rubro===rub)&&(!t||(e.nombre+" "+e.desc+" "+e.rubro).toLowerCase().includes(t)));
  if(!EMP.length){list.innerHTML=`<div class="empty"><p>La guía se está armando. ¿Tenés un emprendimiento o un oficio? Sé de los primeros en aparecer.</p><a class="btn b1" href="#sumate">Quiero aparecer</a></div>`;return}
- if(!xs.length){list.innerHTML=`<div class="empty"><p>No encontramos resultados para esa búsqueda.</p></div>`;return}
+ if(!rub&&!t){list.innerHTML=`<p class="lead">Elegí un rubro o escribí lo que buscás.</p>`;return}
+ if(!xs.length){list.innerHTML=t?`<div class="empty"><p>No encontramos resultados para esa búsqueda.</p></div>`:`<div class="empty"><p>Todavía no hay nadie en este rubro. ¿Te dedicás a esto?</p><a class="btn b1" href="#sumate">Quiero aparecer</a></div>`;return}
  list.innerHTML=`<div class="grid">${xs.map(e=>`<div class="card"><span class="r">${esc(e.rubro)}</span><h3>${esc(e.nombre)}</h3><p>${esc(e.desc)}</p>${e.wa?`<a class="btn" href="${wa(e.wa)}" target="_blank" rel="noopener">WhatsApp</a>`:""}${/^https:\/\/(www\.)?instagram\.com\//.test(e.ig||"")?`<a class="btn" href="${esc(e.ig)}" target="_blank" rel="noopener">Instagram</a>`:""}</div>`).join("")}</div>`;
 };
-chips.addEventListener("click",ev=>{const b=ev.target.closest(".chip");if(!b)return;rub=b.dataset.r;drawChips();draw()});
+chips.addEventListener("click",ev=>{const b=ev.target.closest(".chip");if(!b)return;rub=rub===b.dataset.r?"":b.dataset.r;drawChips();draw()});
 q.addEventListener("input",draw);
 drawChips();draw();
 
