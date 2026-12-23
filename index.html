@@ -53,7 +53,7 @@ nav .links a:hover{opacity:1;text-decoration:underline}
 <header class="hero"><div class="w">
 <div>
 <h1>Centro Vecinal Alto La Viña</h1>
-<div class="cta"><a class="btn b1" href="#emprendedores">Ver emprendedores</a><a class="btn b2" href="#sumate">Sumar mi emprendimiento</a></div>
+<div class="cta"><a class="btn b1" href="#emprendedores">Ver emprendedores</a><a class="btn b2" href="#sumate">Sumar mi emprendimiento</a><a class="btn b2 asoc" target="_blank" rel="noopener">Quiero asociarme</a></div>
 </div>
 <img class="hlogo" src="fotos/logo.png" alt="Logo del Centro Vecinal Alto La Viña">
 <svg viewBox="0 0 600 380" role="img" aria-label="Ilustración del barrio: cerros, la cruz en lo alto, casas, árboles y faroles">
@@ -166,7 +166,7 @@ nav .links a:hover{opacity:1;text-decoration:underline}
 <div>
 <h3 style="font-size:22px">Comisión directiva y equipos</h3>
 <div class="team" id="team"></div>
-<a class="btn" id="asoc" style="margin-top:20px;background:var(--deep2);color:#fff" target="_blank" rel="noopener">Quiero asociarme</a>
+<a class="btn asoc" style="margin-top:20px;background:var(--deep2);color:#fff" target="_blank" rel="noopener">Quiero asociarme</a>
 <details class="queja">
 <summary class="btn">Hacer una queja o reclamo</summary>
 <form id="fq">
@@ -304,7 +304,7 @@ document.getElementById("obj").innerHTML=OBJ.map(([h,p])=>`<li><b>${esc(h)}</b>$
 document.getElementById("team").innerHTML=TEAM.map(([r,n])=>`<div><b>${esc(r)}</b><span>${esc(n||"Se suman vecinos")}</span></div>`).join("");
 
 const c=CONTACTO,ct=[];
-document.getElementById("asoc").href=wa(c.asociarse)+"?text="+encodeURIComponent("Hola, quiero asociarme al Centro Vecinal Alto La Viña.");
+document.querySelectorAll(".asoc").forEach(a=>a.href=wa(c.asociarse)+"?text="+encodeURIComponent("Hola, quiero asociarme al Centro Vecinal Alto La Viña."));
 if(c.whatsapp)ct.push(`<p>WhatsApp: <a href="${wa(c.whatsapp)}" target="_blank" rel="noopener">${esc(c.whatsappVer||c.whatsapp)}</a></p>`);
 if(c.email)ct.push(`<p>Email: ${esc(c.email)}</p>`);
 if(c.instagram)ct.push(`<p>Instagram: ${esc(c.instagram)}</p>`);
